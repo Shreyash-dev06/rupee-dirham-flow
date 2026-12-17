@@ -53,6 +53,15 @@
   --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-navy-deep: var(--navy-deep);
+  --shadow-card: var(--shadow-card);
+  --font-heading: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
@@ -74,30 +83,37 @@
 
 :root {
   --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
+  --background: oklch(0.975 0.007 260.7);
+  --foreground: oklch(0.228 0.064 262.1);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
+  --card-foreground: oklch(0.228 0.064 262.1);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
+  --popover-foreground: oklch(0.228 0.064 262.1);
+  --primary: oklch(0.309 0.126 260);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.46 0.17 258);
+  --secondary-foreground: oklch(1 0 0);
+  --muted: oklch(0.953 0.014 258.3);
+  --muted-foreground: oklch(0.48 0.047 260.8);
+  --accent: oklch(0.732 0.144 229);
+  --accent-foreground: oklch(0.228 0.064 262.1);
+  --destructive: oklch(0.576 0.209 29.5);
+  --destructive-foreground: oklch(1 0 0);
+  --success: oklch(0.56 0.15 151);
+  --success-foreground: oklch(1 0 0);
+  --warning: oklch(0.707 0.156 67);
+  --warning-foreground: oklch(0.228 0.064 262.1);
+  --navy-deep: oklch(0.228 0.064 262.1);
+  --border: oklch(0.919 0.018 258.4);
+  --input: oklch(0.88 0.025 258.4);
+  --ring: oklch(0.732 0.144 229);
+  --chart-1: oklch(0.309 0.126 260);
+  --chart-2: oklch(0.46 0.17 258);
+  --chart-3: oklch(0.732 0.144 229);
+  --chart-4: oklch(0.707 0.156 67);
+  --chart-5: oklch(0.56 0.15 151);
+  --shadow-card: 0 1px 2px oklch(0.309 0.126 260 / 0.05), 0 10px 28px -14px oklch(0.309 0.126 260 / 0.22);
+  --gradient-hero: linear-gradient(135deg, oklch(0.228 0.064 262.1) 0%, oklch(0.309 0.126 260) 45%, oklch(0.46 0.17 258) 100%);
   --sidebar: oklch(0.984 0.003 247.858);
   --sidebar-foreground: oklch(0.129 0.042 264.695);
   --sidebar-primary: oklch(0.208 0.042 265.755);
@@ -152,5 +168,54 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+  }
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.01em;
+  }
+}
+
+@utility bg-hero {
+  background-image: var(--gradient-hero);
+}
+
+@utility num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes flow-dash {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+.flow-line {
+  stroke-dasharray: 8 6;
+  animation: flow-dash 0.9s linear infinite;
+}
+
+.flow-line-reverse {
+  stroke-dasharray: 8 6;
+  animation: flow-dash 0.9s linear infinite reverse;
+}
+
+.flow-paused {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flow-line,
+  .flow-line-reverse {
+    animation: none;
   }
 }

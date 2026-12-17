@@ -10,33 +10,102 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ComplianceRouteImport } from './routes/compliance'
+import { Route as ForecasterRouteImport } from './routes/forecaster'
+import { Route as InvoiceCreditRouteImport } from './routes/invoice-credit'
+import { Route as PilotRouteImport } from './routes/pilot'
+import { Route as SimulatorRouteImport } from './routes/simulator'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ComplianceRoute = ComplianceRouteImport.update({
+  id: '/compliance',
+  path: '/compliance',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ForecasterRoute = ForecasterRouteImport.update({
+  id: '/forecaster',
+  path: '/forecaster',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InvoiceCreditRoute = InvoiceCreditRouteImport.update({
+  id: '/invoice-credit',
+  path: '/invoice-credit',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PilotRoute = PilotRouteImport.update({
+  id: '/pilot',
+  path: '/pilot',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SimulatorRoute = SimulatorRouteImport.update({
+  id: '/simulator',
+  path: '/simulator',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/compliance': typeof ComplianceRoute
+  '/forecaster': typeof ForecasterRoute
+  '/invoice-credit': typeof InvoiceCreditRoute
+  '/pilot': typeof PilotRoute
+  '/simulator': typeof SimulatorRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/compliance': typeof ComplianceRoute
+  '/forecaster': typeof ForecasterRoute
+  '/invoice-credit': typeof InvoiceCreditRoute
+  '/pilot': typeof PilotRoute
+  '/simulator': typeof SimulatorRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/compliance': typeof ComplianceRoute
+  '/forecaster': typeof ForecasterRoute
+  '/invoice-credit': typeof InvoiceCreditRoute
+  '/pilot': typeof PilotRoute
+  '/simulator': typeof SimulatorRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/compliance'
+    | '/forecaster'
+    | '/invoice-credit'
+    | '/pilot'
+    | '/simulator'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/compliance'
+    | '/forecaster'
+    | '/invoice-credit'
+    | '/pilot'
+    | '/simulator'
+  id:
+    | '__root__'
+    | '/'
+    | '/compliance'
+    | '/forecaster'
+    | '/invoice-credit'
+    | '/pilot'
+    | '/simulator'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ComplianceRoute: typeof ComplianceRoute
+  ForecasterRoute: typeof ForecasterRoute
+  InvoiceCreditRoute: typeof InvoiceCreditRoute
+  PilotRoute: typeof PilotRoute
+  SimulatorRoute: typeof SimulatorRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +117,51 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/compliance': {
+      id: '/compliance'
+      path: '/compliance'
+      fullPath: '/compliance'
+      preLoaderRoute: typeof ComplianceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/forecaster': {
+      id: '/forecaster'
+      path: '/forecaster'
+      fullPath: '/forecaster'
+      preLoaderRoute: typeof ForecasterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/invoice-credit': {
+      id: '/invoice-credit'
+      path: '/invoice-credit'
+      fullPath: '/invoice-credit'
+      preLoaderRoute: typeof InvoiceCreditRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pilot': {
+      id: '/pilot'
+      path: '/pilot'
+      fullPath: '/pilot'
+      preLoaderRoute: typeof PilotRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/simulator': {
+      id: '/simulator'
+      path: '/simulator'
+      fullPath: '/simulator'
+      preLoaderRoute: typeof SimulatorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ComplianceRoute: ComplianceRoute,
+  ForecasterRoute: ForecasterRoute,
+  InvoiceCreditRoute: InvoiceCreditRoute,
+  PilotRoute: PilotRoute,
+  SimulatorRoute: SimulatorRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

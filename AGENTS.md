@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- All mock values and the maths behind every screen live in `src/data/mock-data.ts`; values the user can edit are held in `src/data/mesh-store.tsx` (context mounted in `__root.tsx`). Why: screens must stay in sync (e.g. Simulator inputs drive the Pilot Dashboard).
+- No backend, real APIs or payments: this is a mock-data prototype. Why: hackathon demo requirement.
