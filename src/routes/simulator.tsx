@@ -107,7 +107,7 @@ function Simulator() {
           title="Cost to move the invoice amount"
           description={`Fee on ${formatINR(c.outflowInr)} by route.`}
         >
-          <div className="grid grid-cols-3 gap-2 sm:gap-4">
+          <div className="grid gap-3 sm:grid-cols-3 sm:gap-4">
             {routes.map((r) => (
               <div
                 key={r.key}
@@ -117,7 +117,7 @@ function Simulator() {
                   r.highlight ? "bg-primary text-primary-foreground" : "bg-muted",
                 )}
               >
-                <div className="flex h-36 items-end">
+                <div className="flex h-16 items-end sm:h-36">
                   <div
                     className={cn(
                       "w-full rounded-t-md transition-all duration-500",
@@ -142,7 +142,7 @@ function Simulator() {
               </div>
             ))}
           </div>
-          <div className="mt-4 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-xl border border-accent/40 bg-accent/10 p-4">
+          <div className="mt-4 grid gap-3 rounded-xl border border-accent/40 bg-accent/10 p-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
             <div className="min-w-0">
               <p className="text-sm font-semibold text-primary">Savings vs SWIFT</p>
               <p className="text-xs text-muted-foreground">

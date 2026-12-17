@@ -66,7 +66,7 @@ function Pilot() {
         description="A 60-day pilot with a clear pass mark and a clear stop rule."
       />
 
-      <div className="grid gap-4 md:grid-cols-3">
+      <div className="grid gap-4 lg:grid-cols-3">
         <Panel>
           <p className="text-xs font-semibold uppercase tracking-wider text-secondary">
             60-day pilot
@@ -210,42 +210,75 @@ function Pilot() {
       </Panel>
 
       <Panel className="mt-4" title="Pilot pairs">
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead>SMB</TableHead>
-              <TableHead>NRI sender</TableHead>
-              <TableHead className="text-right">Matched %</TableHead>
-              <TableHead>Status</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {p.pairs.map((pair) => (
-              <TableRow key={pair.smb}>
-                <TableCell className="font-medium">
-                  {pair.smb}
-                  {pair.live ? (
-                    <span className="ml-2 rounded-full bg-accent/20 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-secondary">
-                      Simulator
-                    </span>
-                  ) : null}
-                </TableCell>
-                <TableCell className="whitespace-nowrap">{pair.nri}</TableCell>
-                <TableCell className="num text-right">{formatPct(pair.matchedPct)}</TableCell>
-                <TableCell>
-                  <span
+        <div className="space-y-3 sm:hidden">
+          {p.pairs.map((pair) => (
+            <article key={pair.smb} className="rounded-xl border border-border bg-muted/40 p-4">
+              <h3 className="text-sm font-semibold text-primary">{pair.smb}</h3>
+              {pair.live ? (
+                <p className="mt-1 text-xs font-semibold text-secondary">Simulator</p>
+              ) : null}
+              <dl className="mt-3 space-y-3 text-sm">
+                <div>
+                  <dt className="text-xs text-muted-foreground">NRI sender</dt>
+                  <dd className="mt-1">{pair.nri}</dd>
+                </div>
+                <div className="flex items-center justify-between gap-3">
+                  <dt className="text-muted-foreground">Matched %</dt>
+                  <dd className="num font-semibold">{formatPct(pair.matchedPct)}</dd>
+                </div>
+                <div className="flex items-center justify-between gap-3">
+                  <dt className="text-muted-foreground">Status</dt>
+                  <dd
                     className={cn(
-                      "inline-flex whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold",
+                      "rounded-full px-2.5 py-1 text-xs font-semibold",
                       statusClass(pair.status),
                     )}
                   >
                     {pair.status}
-                  </span>
-                </TableCell>
+                  </dd>
+                </div>
+              </dl>
+            </article>
+          ))}
+        </div>
+        <div className="hidden min-w-0 sm:block">
+          <Table className="min-w-[600px]">
+            <TableHeader>
+              <TableRow>
+                <TableHead>SMB</TableHead>
+                <TableHead>NRI sender</TableHead>
+                <TableHead className="text-right">Matched %</TableHead>
+                <TableHead>Status</TableHead>
               </TableRow>
-            ))}
-          </TableBody>
-        </Table>
+            </TableHeader>
+            <TableBody>
+              {p.pairs.map((pair) => (
+                <TableRow key={pair.smb}>
+                  <TableCell className="font-medium">
+                    {pair.smb}
+                    {pair.live ? (
+                      <span className="ml-2 rounded-full bg-accent/20 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-secondary">
+                        Simulator
+                      </span>
+                    ) : null}
+                  </TableCell>
+                  <TableCell className="whitespace-nowrap">{pair.nri}</TableCell>
+                  <TableCell className="num text-right">{formatPct(pair.matchedPct)}</TableCell>
+                  <TableCell>
+                    <span
+                      className={cn(
+                        "inline-flex whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold",
+                        statusClass(pair.status),
+                      )}
+                    >
+                      {pair.status}
+                    </span>
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </div>
       </Panel>
     </div>
   );
